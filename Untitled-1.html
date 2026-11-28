@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+
+<title>Shaxrizoda | Future Software Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d1b;
+  --surface: #101a30;
+  --surface2: #14213b;
+  --blue: #4d9dff;
+  --cyan: #62d9ff;
+  --text: #f1f5ff;
+  --muted: #9baac3;
+  --border: rgba(125,160,220,.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(8,13,27,.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--cyan); }
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 90px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: #1465ff;
+  filter: blur(180px);
+  opacity: .16;
+  right: 5%;
+  top: 20%;
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#55a5ff,#6ce0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: 23px;
+  margin-top: 20px;
+  color: #c5d5f1;
+  font-weight: 500;
+}
+
+.typing {
+  color: var(--cyan);
+  border-right: 2px solid var(--cyan);
+  padding-right: 4px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(110deg,#2479ef,#48b5ff);
+  box-shadow: 0 8px 30px #2479ef35;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn:hover { transform: translateY(-4px); }
+
+.avatar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%,#315e9d,#132544 55%,#0b1428);
+  border: 2px solid #4d9dff80;
+  box-shadow: 0 0 60px #2678ff30,
+              inset 0 0 35px #2678ff30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 115px;
+  animation: float 4s ease-in-out infinite;
+  position: relative;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid #4d9dff35;
+  border-radius: 50%;
+  animation: rotate 12s linear infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+section { padding: 105px 0; }
+
+.section-head { margin-bottom: 45px; }
+
+.section-head small {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-head h2 {
+  font-size: 38px;
+  margin-top: 13px;
+  letter-spacing: -1.5px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+  line-height: 1.8;
+}
+
+.about-card {
+  padding: 38px;
+  background: linear-gradient(135deg,#142440,#0d1629);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.about-card strong { color: white; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: .35s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #4d9dff80;
+  box-shadow: 0 15px 40px #0004;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #1c3960;
+  border-radius: 12px;
+  font-size: 23px;
+  margin-bottom: 23px;
+}
+
+.card h3 { font-size: 17px; margin-bottom: 13px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-tag {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 11px;
+  color: var(--cyan);
+  background: #1c3556;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+.goal-box {
+  background: linear-gradient(120deg,#142b4c,#101a30);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 40px;
+}
+
+.goal-box h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.goal-box p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.contact {
+  text-align: center;
+  padding: 65px 25px;
+  background: radial-gradient(ellipse at top,#193c69,#0d1629 70%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.contact h2 { font-size: 38px; }
+
+.contact p {
+  color: var(--muted);
+  margin: 20px 0 30px;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  text-align: center;
+  color: #71819d;
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 55px;
+  }
+
+  .hero { padding: 130px 0 70px; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .actions { justify-content: center; }
+  .avatar { width: 230px; height: 230px; font-size: 85px; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    background: #0b1427;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero h1 { letter-spacing: -2px; }
+  .hero h2 { font-size: 19px; }
+  .grid { grid-template-columns: 1fr; }
+  .section-head h2 { font-size: 30px; }
+  section { padding: 75px 0; }
+  .about-card, .goal-box { padding: 25px; }
+  .contact h2 { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">SHA<span>HRIZODA.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+      <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
+
+      <h1>
+        Hi, I'm<br>
+        <span class="gradient">Shaxrizoda.</span>
+      </h1>
+
+      <h2>I'm a <span class="typing" id="typing"></span></h2>
+
+      <p>
+        A passionate student interested in programming,
+        technology and innovation. I enjoy learning new
+        skills and building my future in software development.
+      </p>
+
+      <div class="actions">
+        <a href="#projects" class="btn btn-primary">Explore Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar">👩🏻‍💻</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container reveal">
+    <div class="section-head">
+      <small>INTRODUCTION</small>
+      <h2>About <span class="gradient">Me</span></h2>
+      <p>Discover my journey, interests and ambitions.</p>
+    </div>
+
+    <div class="about-card">
+      Hello! I'm <strong>Shaxrizoda</strong>, a motivated
+      student with a strong interest in technology and
+      software engineering.
+
+      <br>
+
+      I am currently focusing on <strong>Python programming,
+      Web Development and English language learning.</strong>
+
+      <br>
+
+      I believe that consistency, curiosity and continuous
+      learning are important for achieving success.
+
+      <br>
+
+      My dream is to become a professional
+      <strong>Software Engineer</strong> and create useful
+      digital products in the future.
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container reveal">
+    <div class="section-head">
+      <small>WHAT I'M LEARNING</small>
+      <h2>My <span class="gradient">Interests</span></h2>
+      <p>Areas I am passionate about and developing.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🐍</div>
+        <h3>Python</h3>
+        <p>Learning programming logic, algorithms
+        and building useful applications.</p>
+        <span class="project-tag">Programming</span>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>Exploring HTML, CSS, JavaScript and
+        modern website development.</p>
+        <span class="project-tag">Development</span>
+      </div>
+
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>IELTS & English</h3>
+        <p>Improving English communication,
+        vocabulary and academic skills.</p>
+        <span class="project-tag">Language Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container reveal">
+    <div class="section-head">
+      <small>MY WORK</small>
+      <h2>Featured <span class="gradient">Projects</span></h2>
+      <p>My current and upcoming development projects.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Personal Portfolio</h3>
+        <p>A modern portfolio website showcasing my
+        interests, goals and development journey.</p>
+        <span class="project-tag">HTML • CSS • JS</span>
+      </div>
+
+      <div class="card">
+        <div class="icon">🍽️</div>
+        <h3>Restaurant Website</h3>
+        <p>A creative restaurant website concept
+        with a modern user interface.</p>
+        <span class="project-tag">Web Development</span>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Python Applications</h3>
+        <p>Small applications and experiments
+        created while learning Python.</p>
+        <span class="project-tag">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="container reveal">
+    <div class="section-head">
+      <small>MY VISION</small>
+      <h2>Future <span class="gradient">Goals</span></h2>
+    </div>
+
+    <div class="goal-box">
+      <h3>Building a better future through technology.</h3>
+      <p>
+        My main goal is to become a skilled Software Engineer,
+        improve my technical knowledge, achieve a strong IELTS
+        score and pursue higher education internationally.
+        I want to develop products that can make a positive
+        difference in people's lives.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container reveal">
+    <div class="contact">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>Let's Build Something <span class="gradient">Great.</span></h2>
+      <p>I'm always interested in learning, creating and connecting.</p>
+
+      <a href="mailto:your-email@example.com"
+         class="btn btn-primary">
+        Send an Email ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Shaxrizoda. Designed with passion.
+  </div>
+</footer>
+
+<script>
+
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// Typing animation
+const words = [
+  "Future Software Engineer",
+  "Python Learner",
+  "Web Developer",
+  "Technology Enthusiast"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const typing = document.getElementById("typing");
+
+function typeEffect() {
+  const current = words[wordIndex];
+
+  typing.textContent = current.substring(0, charIndex);
+
+  if (!deleting) {
+    charIndex++;
+
+    if (charIndex > current.length) {
+      deleting = true;
+      setTimeout(typeEffect, 1300);
+      return;
+    }
+  } else {
+    charIndex--;
+
+    if (charIndex < 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      charIndex = 0;
+    }
+  }
+
+  setTimeout(typeEffect, deleting ? 45 : 85);
+}
+
+typeEffect();
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
